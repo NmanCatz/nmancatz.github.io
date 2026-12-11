@@ -10,7 +10,7 @@ html {
 
 
   --text-primary: #f7f1e8;
-  --text-secondary: #d8d2c8;
+  --text-secondary: #e2dcf0;
 
   --brand-accent: #d6007a;
   --discord-blurple: #5865f2;
@@ -50,17 +50,46 @@ body::before {
   position: fixed;
   inset: 0;
 
-  background:
-    radial-gradient(
-      rgba(255, 255, 255, 0.08) 1.2px,
-      transparent 1.2px
-    ),
-    #00007000;
+  background: radial-gradient(
+    ellipse at 50% 28%,
+    #282064 0%,
+    #100c42 58%,
+    #030422 100%
+  );
 
-  background-size:
-    32px 32px,
-    auto;
+  pointer-events: none;
+  z-index: 0;
+}
 
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+
+  /* Perspective grid drawn directly as SVG, so it cannot tilt or clip. */
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%201600%20900%22%20preserveAspectRatio=%22none%22%3E%3Cg%20fill=%22none%22%20stroke=%22%23a078dc%22%20stroke-width=%221%22%3E%3Cpath%20d=%22M480%20387%20L-1920%20900%22/%3E%3Cpath%20d=%22M500%20387%20L-1750%20900%22/%3E%3Cpath%20d=%22M520%20387%20L-1580%20900%22/%3E%3Cpath%20d=%22M540%20387%20L-1410%20900%22/%3E%3Cpath%20d=%22M560%20387%20L-1240%20900%22/%3E%3Cpath%20d=%22M580%20387%20L-1070%20900%22/%3E%3Cpath%20d=%22M600%20387%20L-900%20900%22/%3E%3Cpath%20d=%22M620%20387%20L-730%20900%22/%3E%3Cpath%20d=%22M640%20387%20L-560%20900%22/%3E%3Cpath%20d=%22M660%20387%20L-390%20900%22/%3E%3Cpath%20d=%22M680%20387%20L-220%20900%22/%3E%3Cpath%20d=%22M700%20387%20L-50%20900%22/%3E%3Cpath%20d=%22M720%20387%20L120%20900%22/%3E%3Cpath%20d=%22M740%20387%20L290%20900%22/%3E%3Cpath%20d=%22M760%20387%20L460%20900%22/%3E%3Cpath%20d=%22M780%20387%20L630%20900%22/%3E%3Cpath%20d=%22M800%20387%20L800%20900%22/%3E%3Cpath%20d=%22M820%20387%20L970%20900%22/%3E%3Cpath%20d=%22M840%20387%20L1140%20900%22/%3E%3Cpath%20d=%22M860%20387%20L1310%20900%22/%3E%3Cpath%20d=%22M880%20387%20L1480%20900%22/%3E%3Cpath%20d=%22M900%20387%20L1650%20900%22/%3E%3Cpath%20d=%22M920%20387%20L1820%20900%22/%3E%3Cpath%20d=%22M940%20387%20L1990%20900%22/%3E%3Cpath%20d=%22M960%20387%20L2160%20900%22/%3E%3Cpath%20d=%22M980%20387%20L2330%20900%22/%3E%3Cpath%20d=%22M1000%20387%20L2500%20900%22/%3E%3Cpath%20d=%22M1020%20387%20L2670%20900%22/%3E%3Cpath%20d=%22M1040%20387%20L2840%20900%22/%3E%3Cpath%20d=%22M1060%20387%20L3010%20900%22/%3E%3Cpath%20d=%22M1080%20387%20L3180%20900%22/%3E%3Cpath%20d=%22M1100%20387%20L3350%20900%22/%3E%3Cpath%20d=%22M1120%20387%20L3520%20900%22/%3E%3Cpath%20d=%22M0%20392.13%20H1600%22/%3E%3Cpath%20d=%22M0%20407.52%20H1600%22/%3E%3Cpath%20d=%22M0%20433.17%20H1600%22/%3E%3Cpath%20d=%22M0%20469.08%20H1600%22/%3E%3Cpath%20d=%22M0%20515.25%20H1600%22/%3E%3Cpath%20d=%22M0%20571.68%20H1600%22/%3E%3Cpath%20d=%22M0%20638.37%20H1600%22/%3E%3Cpath%20d=%22M0%20715.32%20H1600%22/%3E%3Cpath%20d=%22M0%20802.53%20H1600%22/%3E%3Cpath%20d=%22M0%20900.00%20H1600%22/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  /* Fade the horizon in smoothly; keep the floor below the hero. */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 43%,
+    rgba(0, 0, 0, 0.15) 53%,
+    rgba(0, 0, 0, 0.65) 76%,
+    black 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 43%,
+    rgba(0, 0, 0, 0.15) 53%,
+    rgba(0, 0, 0, 0.65) 76%,
+    black 100%
+  );
+  opacity: 0.28;
+
+  pointer-events: none;
   z-index: 1;
 }
 
@@ -97,7 +126,7 @@ h1 {
   font-weight: 700;
   letter-spacing: -0.5px;
   margin-bottom: 16px;
-  text-shadow: 0 0 25px rgba(255, 255, 255, 0.35);
+  text-shadow: none;
 }
 
 h2 {
@@ -167,10 +196,10 @@ p {
    5. GLASSMORPHISM CARDS, PHOTO GRID & INSTAGRAM FEED
    ========================================================================== */
 .content-section {
-  background: rgba(16, 39, 90, 0.27);
+  background: rgba(48, 22, 75, 0.96);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
   padding: 40px 40px 48px;
   border-radius: 20px;
   box-shadow: 0 24px 55px rgba(0, 0, 0, 0.28);
